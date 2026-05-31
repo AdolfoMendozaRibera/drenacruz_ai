@@ -1,0 +1,6 @@
+# Credenciales del cliente de Supabase (Vite requiere el prefijo VITE_)
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+
+# URL del backend FastAPI local
+VITE_BACKEND_URL=http://localhost:8000

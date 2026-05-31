@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DrenaCruz Ops - Mapa Avanzado de Riesgo</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            agua: "#0B5CAD",
+                            turquesa: "#00A6A6"
+                        },
+                        riesgo: {
+                            bajo: "#22C55E",
+                            medio: "#F59E0B",
+                            alto: "#EF4444",
+                            critico: "#DC2626"
+                        },
+                        noche: "#0F172A",
+                        gris: "#64748B",
+                        fondo: "#F8FAFC"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Plus Jakarta Sans"],
+                        display: ["Plus Jakarta Sans"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .map-gradient-overlay {
+            background: radial-gradient(circle at center, transparent 0%, rgba(15, 23, 42, 0.05) 100%);
+        }
+    </style>
+</head>
+<body class="bg-fondo text-noche font-body overflow-hidden h-screen flex">
+<!-- Sidebar: DrenaCruz Ops -->
+<aside class="hidden md:flex flex-col py-6 sticky left-0 top-0 h-screen overflow-y-auto w-64 border-r border-slate-200 bg-white z-50">
+<div class="font-headline font-bold text-[#0B5CAD] mb-8 px-6 text-xl tracking-tight">
+            DrenaCruz Ops
+        </div>
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-brand-agua/10 flex items-center justify-center overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a male city administrator in a clean modern office setting. High-quality corporate photography with soft, natural lighting, a blurred background, and a color palette of whites and soft blues to match a professional civic-tech environment. The style is minimalist and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTJax4SGwMkYybs3YDCR83CTp-L46z4-1xaK-0vtxeGd1ATIyDiZJ8LvC1T5ni6OxIGsEanOSwljgb_6SbQi0v5lAOQ86zh4_LyiWAisDmdz9-oBKB8tDnmIIZVZMe4alngZ5SQzI7R6A5Zyfnzcd-zaZPHf83lKeE760mlKvZ6t2B5rEPAMWVJTVMQY_mLneu-LdcZY7Kv_FsmJmVjyOdZqRUgmGT82OUOSY4EDzLV27v56FjahNbTBbRZjvn7WzEhPl2c4MONNRX"/>
+</div>
+<div>
+<p class="text-xs font-bold text-noche">Admin Ops</p>
+<p class="text-[10px] text-gris">Santa Cruz de la Sierra</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-[#64748B] hover:bg-slate-100 rounded-lg mx-2 flex items-center px-4 py-3 transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-medium">Panel Control</span>
+</a>
+<a class="text-[#64748B] hover:bg-slate-100 rounded-lg mx-2 flex items-center px-4 py-3 transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3">list_alt</span>
+<span class="font-medium">Reportes</span>
+</a>
+<a class="bg-[#0B5CAD] text-white rounded-lg mx-2 flex items-center px-4 py-3 shadow-md" href="#">
+<span class="material-symbols-outlined mr-3 fill-icon">tsunami</span>
+<span class="font-medium">Mapa Riesgo</span>
+</a>
+<a class="text-[#64748B] hover:bg-slate-100 rounded-lg mx-2 flex items-center px-4 py-3 transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3">engineering</span>
+<span class="font-medium">Operarios</span>
+</a>
+<a class="text-[#64748B] hover:bg-slate-100 rounded-lg mx-2 flex items-center px-4 py-3 transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-medium">Ajustes</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<button class="w-full bg-[#0B5CAD] text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:brightness-95 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                Nuevo Operativo
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-40 bg-white shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gris">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-lg focus:ring-2 focus:ring-brand-agua text-sm" placeholder="Buscar canal, zona o reporte..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<button class="p-2 text-gris hover:bg-slate-50 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-riesgo-critico rounded-full border-2 border-white"></span>
+</button>
+</div>
+<button class="p-2 text-gris hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Map Container -->
+<section class="flex-1 relative bg-slate-200 overflow-hidden">
+<!-- Simulated Map Image -->
+<img alt="Mapa de Santa Cruz" class="w-full h-full object-cover" data-alt="A top-down satellite and street view of Santa Cruz de la Sierra urban layout, featuring its unique concentric rings. The map is styled with a light, clean architectural aesthetic, with overlaid translucent data polygons in shades of orange and red indicating flood risk areas. Subtle digital pins are scattered across the grid. High-end GIS software visual style." data-location="Santa Cruz de la Sierra, Bolivia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIJJRBG3RUaXftowpVv4SGcAT8o6005I5r0OJTqCuAuen9g1YQOcbiPF-N5DPentKGCwBh7Dv-niYuj56HvB-Uw5nmVyx3WN4ruU4YRt9uOcHj8pd96CfgK4HSelBphcZiZbi3aSziLCN5LReAzPQP_mVGhXo--LnM7O13EMDDdEdet_XBTMdBINKTOL7rHbCq5LdBo16_VDhRXlrdREBAnN7Wgc70pcF1loohJY1OEWhQbRjoHLk549Kho6umg4ZxlMRvbVUqAsTO"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Custom Map UI: Filter Panel (Left) -->
+<div class="absolute left-6 top-6 w-72 flex flex-col gap-4 pointer-events-auto">
+<div class="bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white">
+<h3 class="font-headline font-bold text-noche mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-brand-agua text-sm">layers</span>
+                        Capas y Filtros
+                    </h3>
+<div class="space-y-4">
+<!-- Toggles -->
+<div class="space-y-3">
+<label class="flex items-center justify-between group cursor-pointer">
+<span class="text-sm font-medium text-gris group-hover:text-noche transition-colors">Reportes ciudadanos</span>
+<input checked="" class="rounded text-brand-agua focus:ring-brand-agua border-slate-300" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between group cursor-pointer">
+<span class="text-sm font-medium text-gris group-hover:text-noche transition-colors">Canales</span>
+<input checked="" class="rounded text-brand-agua focus:ring-brand-agua border-slate-300" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between group cursor-pointer">
+<span class="text-sm font-medium text-brand-agua font-semibold">Riesgo por zona</span>
+<input checked="" class="rounded text-brand-agua focus:ring-brand-agua border-slate-300" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between group cursor-pointer">
+<span class="text-sm font-medium text-gris group-hover:text-noche transition-colors">Lluvia prevista</span>
+<input class="rounded text-brand-agua focus:ring-brand-agua border-slate-300" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between group cursor-pointer">
+<span class="text-sm font-medium text-gris group-hover:text-noche transition-colors">Tareas en curso</span>
+<input class="rounded text-brand-agua focus:ring-brand-agua border-slate-300" type="checkbox"/>
+</label>
+</div>
+<hr class="border-slate-100"/>
+<!-- Select Filters -->
+<div class="space-y-3">
+<div>
+<label class="text-[10px] uppercase font-bold text-gris tracking-wider mb-1 block">Nivel de Riesgo</label>
+<select class="w-full bg-slate-50 border-none rounded-lg text-sm text-noche py-2">
+<option>Todos los niveles</option>
+<option class="text-riesgo-critico">Crítico (Acción Inmediata)</option>
+<option class="text-riesgo-alto">Alto (Priorizar)</option>
+<option class="text-riesgo-medio">Medio (Monitoreo)</option>
+<option class="text-riesgo-bajo">Bajo (Normal)</option>
+</select>
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-gris tracking-wider mb-1 block">Obstrucción</label>
+<select class="w-full bg-slate-50 border-none rounded-lg text-sm text-noche py-2">
+<option>Cualquier tipo</option>
+<option>Basura acumulada</option>
+<option>Sedimento / Arena</option>
+<option>Maleza densa</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Incident Stats Mini Card -->
+<div class="bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white flex gap-4">
+<div class="flex-1 text-center border-r border-slate-100">
+<p class="text-[10px] text-gris font-bold uppercase">Incidentes</p>
+<p class="text-xl font-headline font-bold text-riesgo-alto">24</p>
+</div>
+<div class="flex-1 text-center">
+<p class="text-[10px] text-gris font-bold uppercase">Alertas</p>
+<p class="text-xl font-headline font-bold text-riesgo-critico">03</p>
+</div>
+</div>
+</div>
+<!-- Custom Map UI: Detail Panel (Right) -->
+<div class="absolute right-6 top-6 bottom-6 w-96 flex flex-col pointer-events-auto">
+<div class="bg-white rounded-2xl shadow-2xl flex flex-col h-full border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-slate-50">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline font-bold text-xl text-noche leading-tight">Canal Av. Beni 5to anillo</h2>
+<button class="text-gris hover:text-noche">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-riesgo-alto/10 text-riesgo-alto rounded-full font-bold text-xs uppercase tracking-wide">
+<span class="w-2 h-2 rounded-full bg-riesgo-alto animate-pulse"></span>
+                                Alto 89
+                            </div>
+<span class="text-xs text-gris">Actualizado hace 5 min</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Causes Section -->
+<div>
+<h4 class="text-xs font-bold text-gris uppercase tracking-wider mb-3">Causas identificadas</h4>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-3 bg-riesgo-alto/5 rounded-xl border border-riesgo-alto/10">
+<span class="material-symbols-outlined text-riesgo-alto">delete</span>
+<div>
+<p class="text-sm font-semibold text-noche">Basura acumulada</p>
+<p class="text-xs text-gris">Nivel de obstrucción: 75%</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-brand-agua/5 rounded-xl border border-brand-agua/10">
+<span class="material-symbols-outlined text-brand-agua">cloudy_snowing</span>
+<div>
+<p class="text-sm font-semibold text-noche">Lluvia prevista</p>
+<p class="text-xs text-gris">Intensidad: 45mm en 2h</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Statistics -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-50 p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-gris text-sm">forum</span>
+<p class="text-[10px] font-bold text-gris uppercase">Reportes</p>
+</div>
+<p class="text-2xl font-headline font-bold text-noche">8</p>
+<p class="text-[10px] text-brand-turquesa font-medium">+3 en la última hora</p>
+</div>
+<div class="bg-slate-50 p-4 rounded-xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-gris text-sm">water_drop</span>
+<p class="text-[10px] font-bold text-gris uppercase">Nivel Agua</p>
+</div>
+<p class="text-2xl font-headline font-bold text-noche">1.2m</p>
+<p class="text-[10px] text-riesgo-alto font-medium">Capacidad 80%</p>
+</div>
+</div>
+<!-- Report Grid -->
+<div>
+<h4 class="text-xs font-bold text-gris uppercase tracking-wider mb-3">Evidencia reciente</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="aspect-square bg-slate-100 rounded-lg overflow-hidden relative group">
+<img alt="Reporte Basura" class="w-full h-full object-cover" data-alt="Close-up photograph of a storm drain partially blocked by discarded plastic bottles and domestic waste during a light rain. The lighting is overcast and grey, reflecting a somber urban issue. High-detail texture on the wet asphalt and debris. Civic monitoring style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeNCJ8G6BKIjzhAm_UEj89vzVKICyeRdZowbuUojhhyvmU2ofifDC7gM6GAssvO14EAcTwge0WeGqdM7eNIKUZjwLjElB871IHofCHmV1uYzt-V5oB_SSsNtSLWSu3fqjEOSxs_asKU-tjO5nCqdJ2Yfyxcs3l5TU1Hgg8XDW8lZSqZoTpyw2AcKmKz3Xd0KbbX7lhvUOxzgx6EP-AWY23JCQhYM7jh9MAgm0ti0KmTl5Dt0vfbOWsl6kKFim-MHIZeCpJqvuZoO9a"/>
+<div class="absolute inset-0 bg-noche/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="aspect-square bg-slate-100 rounded-lg overflow-hidden relative group">
+<img alt="Reporte Canal" class="w-full h-full object-cover" data-alt="Wide angle view of a concrete urban drainage canal in Santa Cruz de la Sierra. The water level is high and moving rapidly, carrying some debris. The surrounding area shows typical tropical urban vegetation and overcast sky. Professional documentation photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMxEaqGcK3bukHZblUfrJAxgDSFbq7VL8vAcAtW7DzmuLqwfSN7ueOkicpYOhmCKB5XvnMn-zo-H2TVCoUg9mH71qo8-xyT-JI8RZ4-2tEqppfxxs8Rc7N6zz1v2rZdqrHez1L9DmhHeycqEaDpxScMuMJW_PwGtFICowWIchBGQ3D42E-zwzTNxyyAhKGguvdfYekfY3m5fvR36Ti9gQTKnVNYdvnIs7IULtCbX0pDrXGZbI43spEpT_K8bFay-ln5q09kM5OjfMZ"/>
+<div class="absolute inset-0 bg-noche/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="p-6 bg-slate-50 flex flex-col gap-3">
+<button class="w-full bg-[#0B5CAD] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-brand-agua/20 active:scale-95 transition-transform">
+                            Crear tarea operativa
+                        </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 border-2 border-slate-200 text-noche font-bold py-3 rounded-xl hover:bg-white transition-colors">
+                                Ver detalle
+                            </button>
+<button class="flex items-center justify-center gap-2 border-2 border-riesgo-critico/50 text-riesgo-critico font-bold py-3 rounded-xl hover:bg-riesgo-critico/5 transition-colors">
+                                Emitir alerta
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Interactions Overlay -->
+<div class="absolute bottom-6 left-6 flex flex-col gap-2 pointer-events-auto">
+<button class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center text-noche hover:bg-slate-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center text-noche hover:bg-slate-50">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center text-brand-agua hover:bg-slate-50">
+<span class="material-symbols-outlined fill-icon">my_location</span>
+</button>
+</div>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md px-6 py-3 rounded-full shadow-2xl border border-white flex items-center gap-8 pointer-events-auto">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-riesgo-bajo"></div>
+<span class="text-xs font-medium text-gris">Normal</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-riesgo-medio"></div>
+<span class="text-xs font-medium text-gris">Medio</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-riesgo-alto"></div>
+<span class="text-xs font-medium text-gris">Alto</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-riesgo-critico"></div>
+<span class="text-xs font-medium text-gris">Crítico</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Navigation Shell (Suppressed on large screens) -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-4 pb-safe bg-white md:hidden border-t border-slate-100 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-gris">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium mt-1">Inicio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gris">
+<span class="material-symbols-outlined">add_a_photo</span>
+<span class="text-[10px] font-medium mt-1">Reportar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#0B5CAD] bg-[#0B5CAD]/5 rounded-xl px-4 py-2">
+<span class="material-symbols-outlined fill-icon">map</span>
+<span class="text-[10px] font-bold mt-1">Mapa</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gris">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium mt-1">Perfil</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for map markers and panel toggle
+        document.querySelectorAll('.aspect-square').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.add('ring-4', 'ring-brand-agua', 'ring-opacity-50');
+                setTimeout(() => card.classList.remove('ring-4'), 600);
+            });
+        });
+        
+        // Active state logic already applied in HTML as per "Mapa Riesgo" requirement
+    </script>
+</body></html>

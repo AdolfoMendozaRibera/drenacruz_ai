@@ -1,0 +1,140 @@
+/* ==========================================================
+   SISTEMA DE DISEÑO ATÓMICO — DRENACRUZ AI (Marca Blanca)
+   ========================================================== */
+
+:root {
+  /* Tipografía */
+  --font-title: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Paleta de Colores (Estilo Civic-Tech) */
+  --color-primary: #0B5CAD;         /* Azul Agua Profundo */
+  --color-primary-hover: #094a8c;
+  --color-secondary: #00A6A6;       /* Turquesa */
+  --color-secondary-hover: #008f8f;
+  
+  /* Semáforo de Riesgos */
+  --color-risk-low: #22C55E;        /* Verde - Condición Normal */
+  --color-risk-medium: #F59E0B;     /* Ámbar - Requiere Monitoreo */
+  --color-risk-high: #EF4444;       /* Rojo - Priorizar Acción */
+  --color-risk-critical: #DC2626;   /* Rojo Intenso - Acción Inmediata */
+
+  /* Colores de Fondo y Superficie */
+  --color-background: #F8FAFC;      /* Gris muy claro */
+  --color-surface: #FFFFFF;         /* Blanco puro */
+  --color-border: #E2E8F0;          /* Gris de división */
+  
+  /* Colores de Texto */
+  --color-text-primary: #0F172A;    /* Gris Noche */
+  --color-text-secondary: #64748B;  /* Gris Slate */
+  --color-text-muted: #94A3B8;      /* Gris Muted */
+  --color-text-light: #FFFFFF;
+
+  /* Sombras y Elevaciones (Premium Shadows) */
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+  --shadow-premium: 0 20px 25px -5px rgba(11, 92, 173, 0.06), 0 8px 10px -6px rgba(11, 92, 173, 0.06);
+
+  /* Radios de Esquinas */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transiciones y Micro-Animaciones */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================
+   RESET & ESTILOS BASE
+   ========================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================
+   ELEMENTOS DE FORMULARIO COMUNES
+   ========================================================== */
+
+input, button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Scrollbars Modernos */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* ==========================================================
+   MICRO-ANIMACIONES GLOBALES
+   ========================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-slow) forwards;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="128" height="128">
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B5CAD" />
+      <stop offset="100%" stop-color="#00A6A6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Ring representing containment and safety -->
+  <circle cx="12" cy="12" r="10" fill="none" stroke="url(#waterGrad)" stroke-width="1.5" />
+
+  <!-- Shield representing protection -->
+  <path d="M12 4 L18 6.5 V11 C18 15.2 15.4 18.8 12 20 C8.6 18.8 6 15.2 6 11 V6.5 L12 4 Z" fill="url(#waterGrad)" opacity="0.1" />
+
+  <!-- Compass / Water Wave Element in center -->
+  <path d="M12 6.5 C10.5 8.5 9 10 9 11.5 C9 13.2 10.3 14.5 12 14.5 C13.7 14.5 15 13.2 15 11.5 C15 10 13.5 8.5 12 6.5 Z" fill="url(#waterGrad)" />
+  <path d="M12 9 C11.3 10.1 10.7 11 10.7 11.5 C10.7 12.2 11.3 12.8 12 12.8 C12.7 12.8 13.3 12.2 13.3 11.5 C13.3 11 12.7 10.1 12 9 Z" fill="#FFFFFF" />
+  
+  <!-- Wave decoration at the bottom -->
+  <path d="M7 16 C8.5 16 9.5 15 11 15 C12.5 15 13.5 16 15 16 C16.5 16 17.5 15 19 15" fill="none" stroke="url(#waterGrad)" stroke-width="1" stroke-linecap="round" />
+  <path d="M8 18 C9.2 18 10 17 11.2 17 C12.4 17 13.2 18 14.4 18 C15.6 18 16.4 17 17.6 17" fill="none" stroke="url(#waterGrad)" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+</svg>
